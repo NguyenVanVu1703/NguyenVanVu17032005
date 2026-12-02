@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), W=1280,H=720, P={x:614,y:180}, cv=$('game'), ctx=cv.getContext('2d');
 const LEVEL_COUNTS=[6,7,8,9,10,11,12,13,14,14], LIMITS=Array(10).fill(15);
-const HOOK_SWING=0.94, HOOK_EXTEND=1020, HOOK_REEL={rock:410,gold:680,other:820}, WRONG_REVIEW=2.2;
+const HOOK_SWING=0.64, HOOK_EXTEND=1020, HOOK_REEL={rock:410,gold:680,other:820}, WRONG_REVIEW=2.2;
 const mk=(prefix,items)=>items.map(([han,pinyin,vi],i)=>({id:`${prefix}_${i+1}`,han,pinyin,vi}));
 const flatten=a=>a.flat();
 const HSK1_LEVEL_NAMES=['Đại từ & chào hỏi','Số đếm & ngày tháng','Gia đình & con người','Ăn uống & mua sắm','Động từ thường gặp','Đồ vật & địa điểm','Tính từ & thời gian','Nhận diện chữ Hán','Từ chức năng & tổng hợp'];
