@@ -1,4 +1,4 @@
-GOLD HUNTER – MANDARIN ADVENTURE | V7.3
+GOLD HUNTER – MANDARIN ADVENTURE | V7.4
 
 Chạy: giải nén ZIP, mở index.html bằng Chrome/Edge hoặc Live Server.
 4 World, 40 màn, 2.000 mục từ giữ nguyên từ V5. Nghĩa tiếng Việt chưa được giáo viên rà soát toàn bộ.
@@ -7,7 +7,7 @@ Móc tự đung đưa; bấm chuột, Space hoặc nút THẢ MÓC. Không ngắ
 15 giây/câu; kéo sai hiển thị chữ Hán, pinyin, nghĩa từ vừa kéo và phát âm khi thu móc xong. Đồng hồ tạm dừng từ khi bắt trúng từ sai đến hết 2,2 giây ôn từ, sau đó kéo lại cùng câu, không mất mạng. Tốc độ móc giảm vừa phải. Kéo đúng hoặc hết giờ: hiển thị chữ Hán, pinyin, nghĩa trong 2,7 giây và đọc phát âm nếu thiết bị hỗ trợ giọng Trung, rồi chuyển câu. Vật phẩm hỗ trợ có thể cộng thời gian.
 10 câu/màn, boss 15 câu. Đạt 60% (6/10 hoặc 9/15) mở màn tiếp theo ở cả hai chế độ. 3 sao nếu đúng toàn bộ, 2 sao nếu đúng ít nhất 80%, 1 sao nếu đạt 60%. Không cần kéo đúng toàn bộ ngân hàng từ mới mở màn; có thể quay lại ôn tập. Từ sai/hết giờ được ưu tiên ở lượt tiếp theo.
 Nhạc: menu và HSK3/4 dùng word0, HSK1 word1, HSK2 word2. Bấm lần đầu để bật nhạc theo quy định trình duyệt. Giữ cài đặt âm thanh, sổ tay phân trang và khóa lưu V5 để tiếp tục tiến độ trên cùng website/trình duyệt.
-GitHub Pages: tải toàn bộ nội dung thư mục GoldHunter_V6_1 (không phải ZIP) vào repository cũ, giữ đúng thư mục assets và music; commit và theo dõi Actions. Không cần tạo repository mới. Chỉ phát hành nhạc nếu có quyền sử dụng.
+GitHub Pages: tải toàn bộ nội dung thư mục GoldHunter_V7_4 (không phải ZIP) vào repository cũ, giữ đúng thư mục assets và music; commit và theo dõi Actions. Không cần tạo repository mới. Chỉ phát hành nhạc nếu có quyền sử dụng.
 
 V7: giao diện menu/chọn màn sử dụng 2 ảnh mẫu, số vàng và tiến độ/sao/khóa là dữ liệu thật. Gameplay V6.1 giữ nguyên.
 Cập nhật GitHub: tải toàn bộ nội dung thư mục GoldHunter_V7 lên nhánh main, gồm assets mới.
@@ -17,3 +17,5 @@ V7.1: giảm tốc độ đung đưa móc từ 0,94 xuống 0,64 rad/s; giữ t�
 V7.2: giảm tốc độ đung đưa từ 0,64 xuống 0,45 rad/s (6,4 giây từ trái sang phải); tốc độ thả/thu dây, giới hạn 15 giây, giao diện và dữ liệu lưu giữ nguyên. Cập nhật toàn bộ nội dung thư mục GoldHunter_V7_2 vào nhánh main.
 
 V7.3: tăng tốc độ đung đưa từ 0,45 lên 0,52 rad/s (khoảng 5,54 giây từ trái sang phải). Giữ nguyên các tính năng và thông số còn lại. Tải nội dung thư mục GoldHunter_V7_3 lên nhánh main.
+
+V7.4: tăng nhẹ tốc độ đung đưa từ 0,52 lên 0,57 rad/s (khoảng 5,05 giây từ trái sang phải). Giữ nguyên tốc độ thả/thu dây, thời gian 15 giây và tiến độ.
