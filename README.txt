@@ -1,4 +1,4 @@
-GOLD HUNTER – MANDARIN ADVENTURE | V7.2
+GOLD HUNTER – MANDARIN ADVENTURE | V7.3
 
 Chạy: giải nén ZIP, mở index.html bằng Chrome/Edge hoặc Live Server.
 4 World, 40 màn, 2.000 mục từ giữ nguyên từ V5. Nghĩa tiếng Việt chưa được giáo viên rà soát toàn bộ.
@@ -15,3 +15,5 @@ Cập nhật GitHub: tải toàn bộ nội dung thư mục GoldHunter_V7 lên n
 V7.1: giảm tốc độ đung đưa móc từ 0,94 xuống 0,64 rad/s; giữ tốc độ thả/thu dây, luật 15 giây và dữ liệu lưu cũ.
 
 V7.2: giảm tốc độ đung đưa từ 0,64 xuống 0,45 rad/s (6,4 giây từ trái sang phải); tốc độ thả/thu dây, giới hạn 15 giây, giao diện và dữ liệu lưu giữ nguyên. Cập nhật toàn bộ nội dung thư mục GoldHunter_V7_2 vào nhánh main.
+
+V7.3: tăng tốc độ đung đưa từ 0,45 lên 0,52 rad/s (khoảng 5,54 giây từ trái sang phải). Giữ nguyên các tính năng và thông số còn lại. Tải nội dung thư mục GoldHunter_V7_3 lên nhánh main.
