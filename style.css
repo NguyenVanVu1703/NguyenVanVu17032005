@@ -64,3 +64,6 @@ body{padding:8px;overflow-x:hidden}#app{max-width:1500px}.menu-screen{min-height
 .art-screen .v7-level-10{left:82.52427%;top:60.88362%;width:13.34951%;height:22.19828%;}
 /* Fit the original title plaque without spilling into the pickaxe icon. */
 .v7-map-title #mapWorldName{font-size:2.65cqw}.v7-world-progress{right:4.1%}.v7-wallet{font-size:1.9cqw;font-variant-numeric:lining-nums}.v7-map-audio{opacity:.86}
+
+/* V7.8: live time label covers the old baked-in 15s text. */
+.v78-time{position:absolute;left:60.05%;top:21.19%;width:7.45%;height:3.35%;display:flex;align-items:center;justify-content:center;background:linear-gradient(100deg,#21140d,#20130d 70%,#21140d);font-size:1.57cqw;font-weight:bold;white-space:nowrap;text-shadow:0 2px 2px #100802;color:#fff0c6;pointer-events:none;}
