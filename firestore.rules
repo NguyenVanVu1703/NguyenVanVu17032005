@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function owner(uid) { return signed() && request.auth.uid == uid; }
+    function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true; }
+    function validPlayer() {
+      let p = request.resource.data;
+      return p.keys().hasAll(['data','rev','updatedAt']) && p.keys().hasOnly(['data','rev','updatedAt']) && p.data is map && p.rev is int && p.rev > 0 && p.updatedAt == request.time;
+    }
+    match /players/{uid} {
+      allow get: if owner(uid) || admin();
+      allow list: if admin();
+      allow create: if owner(uid) && validPlayer() && request.resource.data.rev == 1;
+      allow update: if owner(uid) && validPlayer() && request.resource.data.rev == resource.data.rev + 1;
+      allow delete: if false;
+    }
+    match /admins/{uid} {
+      allow get: if owner(uid);
+      allow list, write: if false;
+    }
+    match /leaderboard/{uid} {
+      allow get: if signed();
+      allow list: if signed() && request.query.limit <= 50;
+      allow delete: if owner(uid);
+      allow create, update: if owner(uid) && validRank();
+      function validRank() {
+        let p = request.resource.data;
+        return p.keys().hasAll(['name','stars','stages','words','updatedAt']) && p.keys().hasOnly(['name','stars','stages','words','updatedAt']) && p.name is string && p.name.size() > 0 && p.name.size() <= 40 && p.stars is int && p.stars >= 0 && p.stars <= 120 && p.stages is int && p.stages >= 0 && p.stages <= 40 && p.words is int && p.words >= 0 && p.words <= 2000 && p.updatedAt == request.time;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

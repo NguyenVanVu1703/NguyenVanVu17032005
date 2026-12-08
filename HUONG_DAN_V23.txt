@@ -1,0 +1,37 @@
+GOLD HUNTER MANDARIN V23 — LƯU TIẾN ĐỘ VÀ QUẢN TRỊ
+
+A. CHƠI NGAY (KHÔNG CẦN FIREBASE)
+1. Giải nén toàn bộ ZIP. Mở index.html hoặc chạy CHOI_GAME.bat.
+2. Đưa toàn bộ nội dung bên trong GoldHunter_V23 lên repository GitHub Pages đang sử dụng (index.html ở thư mục gốc của nguồn Pages). Giữ cùng URL website và giao thức HTTPS để đọc dữ liệu cũ trên trình duyệt đó.
+3. Mở game > Hồ sơ (trên thanh menu). Đổi tên nếu muốn. Game lưu tự động; tải JSON để sao lưu, khôi phục JSON để thay thế tiến độ hiện tại, CSV để xem thống kê hoặc từng từ trong Excel.
+4. Kiểm tra: chơi một màn, trở về menu, tải lại trang; kiểm tra số sao, vàng, từ đã đúng. Tải JSON và thử khôi phục trên thiết bị khác.
+5. Dữ liệu V5/V4 của V20 được đọc theo logic cũ, không cần nhập lại nếu vẫn cùng origin (giao thức + tên miền + cổng). Dữ liệu khách không đồng bộ sang máy khác nếu chưa đăng nhập. Các repo cùng tên miền github.io có thể dùng chung localStorage; không dùng chung tên khóa với game khác. Trình duyệt có thể xóa dữ liệu hoặc chặn lưu; nên tải JSON định kỳ. Mở file:// chỉ phù hợp thử nhanh; lưu cục bộ ở file:// không được đảm bảo trên mọi trình duyệt. Nên dùng HTTPS hoặc localhost.
+
+B. BẬT TÀI KHOẢN ONLINE (CHỈ CẦN THIẾT LẬP MỘT LẦN)
+1. https://console.firebase.google.com/ > Create project. Chọn gói phù hợp, theo dõi hạn mức và chi phí. Không cần bật Analytics.
+2. Project overview > Add app > Web (</>) > Register app. Sao chép firebaseConfig vào file firebase-config.js (giữ window.GH_FIREBASE_CONFIG = {...};). Đây là cấu hình Web công khai. KHÔNG tải service account JSON, mật khẩu hoặc khóa Admin SDK lên GitHub.
+3. Authentication > Get started > Sign-in method > Google > Enable > chọn email hỗ trợ > Save.
+4. Authentication > Settings > Authorized domains > Add domain: nhập ten-tai-khoan.github.io (không kèm https:// hay đường dẫn repo). Thêm localhost nếu thử qua máy chủ local và chưa có trong danh sách.
+5. Firestore Database > Create database > chọn khu vực phù hợp > Production mode. Mở Rules > thay toàn bộ nội dung bằng file firestore.rules đi kèm > Publish. Không để quy tắc test mode hoặc mở đọc/ghi công khai.
+6. Đẩy file firebase-config.js đã điền và toàn bộ game lên GitHub Pages. Mở URL HTTPS > Hồ sơ > Đăng nhập / đăng ký Google. Nếu popup bị chặn, cho phép popup từ website.
+7. Lần đầu đăng nhập tài khoản mới, chọn có/không sao chép tiến độ khách. Tiến độ khách được giữ riêng. Nếu tài khoản đã có dữ liệu, game dùng bản tài khoản thay vì ghi đè bằng khách. Bật chia sẻ nếu muốn xuất hiện trong bảng xếp hạng. Tên, số sao, số màn, từ đúng được hiển thị cho người đã đăng nhập; email không nằm trong bảng xếp hạng.
+8. Tự đồng bộ sau thay đổi (khoảng 6 giây sau khi có thay đổi, gom các thay đổi trong khoảng đó). Nhấn Đồng bộ ngay và đợi thông báo thành công trước khi đổi máy. Nếu mất mạng, tiến độ tài khoản lưu trên máy và thử lại khi có mạng hoặc nhấn Đồng bộ ngay. Nếu hai thiết bị sửa cùng lúc, game báo xung đột và cho chọn bản máy chủ hoặc bản máy này, không tự cộng gộp vàng/điểm. Tải JSON trước khi chọn. Không chơi đồng thời nhiều tab cùng hồ sơ.
+9. Khi đăng xuất, bản khách được phục hồi; tài khoản có cache riêng trên thiết bị. Trên máy dùng chung, đăng xuất và xóa dữ liệu trình duyệt sau khi đồng bộ nếu cần bảo mật. Không bật chia sẻ tên thật nếu không muốn.
+
+C. QUẢN TRỊ (ADMIN)
+1. Đăng nhập Google bằng tài khoản quản trị của bạn trên game. Mở Hồ sơ và sao chép UID, hoặc xem UID ở Firebase Authentication > Users.
+2. Firebase Console > Firestore > Data > Start collection: admins. Document ID = UID chính xác của bạn. Field enabled, type boolean, value true. Chỉ tạo quyền bằng Firebase Console, không tự cấp quyền qua game.
+3. Mở Hồ sơ > Quản trị (cần quyền). Xem số tài khoản đã lưu online, lượt, tỷ lệ lần đúng và từ đúng. Xuất tất cả CSV. Người chơi khách chưa đăng nhập không xuất hiện trong bảng quản trị. Không có số liệu giả lập.
+4. Thu hồi quyền bằng cách xóa document admins/UID trong Console hoặc đặt enabled=false. Kiểm tra bằng tài khoản khác: không được đọc players của người khác hoặc vào dashboard.
+5. Nếu cần xóa tài khoản/dữ liệu theo yêu cầu người chơi, người quản trị dự án xóa documents players/UID, leaderboard/UID, admins/UID (nếu có), và user trong Authentication Console; yêu cầu người chơi xóa bản lưu trên thiết bị. Không lưu email trong documents thống kê. Chỉ thu thập dữ liệu khi người chơi biết mục đích.
+
+D. LƯU Ý / PHẠM VI
+- V23 giữ nguyên ảnh V20, 40 màn, 2.000 mục từ và luật chơi của mã nguồn V20. Số câu trong V20 thực tế là 10/màn thường, 15/boss. Không đổi luật.
+- Lưu vàng, màn đã qua, sao, từ đúng/sai, flashcard, vật phẩm, linh thú, nhân vật và thành tích. Không lưu lượt chơi dở: vàng của lượt chưa hoàn thành chưa được cộng. Thời gian tính từ V23, chỉ tính khi màn đang chạy và tab hiển thị, là số gần đúng. Sai bao gồm lần kéo sai và hết giờ; tỷ lệ là tỷ lệ lần đúng/(đúng+sai), không phải tỷ lệ đúng câu hỏi duy nhất.
+- Bảng xếp hạng theo sao, 50 dòng, dữ liệu tự khai từ client; không chống sửa điểm/gian lận tuyệt đối. Nếu tổ chức cuộc thi có giải, cần backend xác minh kết quả.
+- Chưa có dự án Firebase thật kèm theo bản ZIP. Đăng nhập, đồng bộ, bảng xếp hạng và Admin chỉ hoạt động khi hoàn tất phần B; Admin cần thêm phần C. Không dùng test mode.
+- Tài liệu chính thức: https://firebase.google.com/docs/web/setup ; https://firebase.google.com/docs/auth/web/google-signin ; https://firebase.google.com/docs/firestore/security/get-started ; https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API
+
+E. KIỂM THỬ ĐÓNG GÓI
+- node tests/test-local.cjs: đạt kiểm thử dữ liệu cũ, tải lại trạng thái, sao lưu JSON, khôi phục, CSV tổng hợp/2.000 từ, lỗi localStorage và giới hạn dữ liệu. Đây là kiểm thử logic bằng DOM giả lập, không phải kiểm thử giao diện trình duyệt.
+- Kiểm tra cú pháp JavaScript: đạt. Chromium của môi trường tạo file chặn URL kiểm thử; chưa kiểm thử hình ảnh UI hoặc kết nối Firebase thật.

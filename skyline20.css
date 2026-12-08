@@ -1,0 +1,20 @@
+/* V20: independent hero fleet, original aspect ratios and safe animation bounds. */
+#home .sky-hero{position:relative;isolation:isolate;min-height:clamp(250px,36vh,350px);padding:24px 0 20px}
+#home .sky-hero > :not(.v20-airfleet){position:relative;z-index:1}
+#home .v20-airfleet{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+#home .v20-airfleet .airship{display:block;height:auto;max-height:58%;object-fit:contain;transform:none;filter:drop-shadow(0 7px 7px #2b174533);animation-name:v20-float;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+#home .v20-airfleet .ship-left{left:2%;top:8%;width:min(20%,280px)}
+#home .v20-airfleet .ship-right{right:2%;top:8%;width:min(25%,350px)}
+#home .v20-airfleet .ship-small-a{left:12%;top:64%;width:min(10%,130px);max-height:28%;opacity:.72}
+#home .v20-airfleet .ship-small-b{right:15%;top:64%;width:min(10%,130px);max-height:28%;opacity:.64;transform:scaleX(-1)}
+#home .sky-hero h1{font-size:clamp(44px,7.1vw,110px);max-width:62%;white-space:nowrap}
+@keyframes v20-float{from{translate:0 -3px}to{translate:0 5px}}
+@media(max-width:780px){
+ #home .sky-hero{padding:110px 0 14px;min-height:250px}
+ #home .v20-airfleet .ship-left{left:5%;top:8px;width:31%;max-height:94px}
+ #home .v20-airfleet .ship-right{right:5%;top:8px;width:39%;max-height:94px}
+ #home .v20-airfleet .ship-small-a,#home .v20-airfleet .ship-small-b{top:66px;width:11%;max-height:32px}
+ #home .v20-airfleet .ship-small-a{left:39%}#home .v20-airfleet .ship-small-b{right:37%}
+ #home .sky-hero h1{max-width:100%;font-size:clamp(35px,9.5vw,74px)}
+}
+@media(prefers-reduced-motion:reduce){#home .v20-airfleet .airship{animation:none!important}}

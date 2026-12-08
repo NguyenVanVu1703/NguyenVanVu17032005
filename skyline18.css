@@ -1,0 +1,65 @@
+/* V17 overrides: keep V14 layout, swap ships and dock styling. */
+.sky-scene{overflow:hidden}
+.airship{object-fit:contain;image-rendering:auto;filter:drop-shadow(0 18px 14px rgba(42,25,85,.28))}
+#home .ship-left{left:2%;top:11%;width:min(27vw,320px);animation-duration:7.8s;transform:rotate(-3deg)}
+#home .ship-right{right:1.2%;top:9.5%;width:min(31vw,390px);animation-duration:8.6s;animation-delay:-2.8s;transform:none}
+#home .ship-small-a{left:16%;top:39%;width:min(14vw,180px);opacity:.84;animation-duration:9.5s;animation-delay:-1.1s;filter:drop-shadow(0 10px 10px rgba(33,23,72,.18))}
+#home .ship-small-b{right:18%;top:46%;width:min(13vw,165px);opacity:.74;animation-duration:11s;animation-delay:-4s;filter:drop-shadow(0 9px 9px rgba(33,23,72,.14))}
+#map .ship-map-main{left:4%;top:12%;width:min(18vw,230px);opacity:.78;animation-duration:10s}
+#map .ship-map-small{right:12%;top:20%;width:min(12vw,150px);opacity:.55;animation-duration:12s;animation-delay:-2s}
+@keyframes ship-float{from{translate:0 -6px}to{translate:10px 16px}}
+
+/* Dock like the requested sample, while preserving V14 structure */
+.sky-actions{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) auto;gap:8px;align-items:stretch;margin-top:16px;border-top:1px solid rgba(247,234,255,.45);padding-top:13px}
+.art-screen .sky-actions button{height:auto;min-height:52px;padding:8px 10px;display:flex;justify-content:center;align-items:center;gap:8px;background:linear-gradient(180deg,#6d63bc,#584ea2);border:1px solid rgba(227,207,255,.75);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 0 rgba(53,45,113,.8),0 8px 18px rgba(37,31,82,.34);font-size:clamp(11px,1vw,14px)!important;font-weight:700;line-height:1.15;white-space:normal;flex:none}
+.art-screen .sky-actions button:hover{background:linear-gradient(180deg,#7a70cc,#6157af);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 0 rgba(53,45,113,.8),0 0 18px rgba(211,185,255,.34)}
+.sky-actions button .label{display:block;font-size:inherit!important;color:inherit!important;line-height:1.15;font-weight:700}.sky-actions button span{font-size:inherit;color:inherit}
+.sky-actions img,.sky-icon-text{width:28px;height:28px;object-fit:contain;flex:0 0 28px;display:grid;place-items:center;border-radius:6px}
+.sky-actions img{background:rgba(255,255,255,.14);padding:3px}
+.sky-icon-text{font-size:27px;color:#f2d8ff;background:transparent}
+.sky-actions #heroAvatar{object-fit:contain;background:rgba(255,255,255,.08)}
+.sky-edition{display:flex;align-items:center;justify-content:flex-end;padding:0 8px 0 10px;min-width:95px;border-left:1px solid rgba(236,221,255,.44);font-size:10px;letter-spacing:.12em;line-height:1.5;color:#efe7fd}
+
+/* Keep hero text area readable with new ships */
+.sky-hero{padding-top:42px}
+.sky-hero p{backdrop-filter:blur(5px)}
+
+@media(max-width:1080px){
+ .sky-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .sky-edition{grid-column:1/-1;justify-content:center;border-left:0;border-top:1px solid rgba(236,221,255,.28);padding-top:6px}
+}
+@media(max-width:780px){
+ #home .ship-left{width:38vw;left:-1%;top:13%}
+ #home .ship-right{width:44vw;right:-2%;top:16%}
+ #home .ship-small-a{width:22vw;left:7%;top:43%}
+ #home .ship-small-b{width:20vw;right:8%;top:47%}
+ #map .ship-map-main{width:24vw;top:14%}
+ #map .ship-map-small{width:18vw;right:4%;top:25%}
+ .sky-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .art-screen .sky-actions button{min-height:46px;padding:8px 6px;font-size:11px!important}
+ .sky-actions img,.sky-icon-text{width:24px;height:24px;flex-basis:24px}
+ .sky-edition{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){#home .ship-left,#home .ship-right,#home .ship-small-a,#home .ship-small-b,#map .ship-map-main,#map .ship-map-small{animation:none!important}}
+
+.v15-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.v15-stats article,.v15-rank-row{background:#ffffff10;border:1px solid #d8b8ff45;border-radius:12px;padding:12px}
+.v15-stats strong{display:block;font-size:24px}
+.v15-rank-row{margin:7px 0;display:flex;justify-content:space-between;gap:8px}
+.v15-rank-row span{color:#ddd4fb;font-size:13px}
+.v15-flash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.v15-flash-grid button{font-size:13px;text-align:left;min-height:52px}
+.v15-flash-grid small{display:block;margin-top:4px;color:#ddd4fb}
+@media(max-width:780px){.v15-stats,.v15-flash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v15-rank-row{flex-direction:column}}
+
+/* V19: use cutout-style airships, not rectangular screenshot blocks. */
+.airship{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;mix-blend-mode:normal}
+#home .ship-left,#home .ship-right,#home .ship-small-a,#home .ship-small-b,#map .ship-map-main,#map .ship-map-small{padding:0;overflow:visible}
+#home .ship-left{left:1.5%;top:14%;width:min(19vw,280px)}
+#home .ship-right{right:1%;top:11%;width:min(24vw,355px)}
+#home .ship-small-a{left:11%;top:47%;width:min(11vw,150px);opacity:.7}
+#home .ship-small-b{right:18%;top:47%;width:min(11vw,150px);opacity:.62;transform:scaleX(-1)}
+#map .ship-map-main{left:4%;top:15%;width:min(13vw,180px);opacity:.65}
+#map .ship-map-small{right:10%;top:18%;width:min(10vw,132px);opacity:.48;transform:scaleX(-1)}
+.airship img{display:block;max-width:100%}
+@media(max-width:780px){#home .ship-left{width:31vw;top:17%}#home .ship-right{width:35vw;top:15%}#home .ship-small-a{width:17vw;left:6%;top:49%}#home .ship-small-b{width:16vw;right:10%;top:50%}#map .ship-map-main{width:18vw}#map .ship-map-small{width:14vw}}

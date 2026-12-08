@@ -14,9 +14,10 @@ const AudioGame=(()=>{
  document.addEventListener('pointerdown',activate,true);document.addEventListener('keydown',activate,true);document.addEventListener('click',activate,true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){++playToken;player.pause();stopVoice();}else play();});
  function stopVoice(){++voiceToken;clearTimeout(voiceTimer);duck=false;volume();try{window.speechSynthesis?.cancel();}catch{}}
- function speak(han){stopVoice();if(!settings.voice||!('speechSynthesis' in window))return;try{const token=voiceToken,u=new SpeechSynthesisUtterance(han);u.lang='zh-CN';u.rate=.86;const voices=speechSynthesis.getVoices();const zh=voices.find(v=>/^zh[-_]CN$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));if(zh)u.voice=zh;duck=true;volume();const end=()=>{if(token===voiceToken){clearTimeout(voiceTimer);duck=false;volume();}};u.onend=end;u.onerror=end;voiceTimer=setTimeout(end,10000);speechSynthesis.speak(u);}catch{duck=false;volume();}}
+ function speak(han,onError){stopVoice();if(!settings.voice||!('speechSynthesis' in window))return;try{const token=voiceToken,u=new SpeechSynthesisUtterance(han);u.lang='zh-CN';u.rate=.86;const voices=speechSynthesis.getVoices();const zh=voices.find(v=>/^zh[-_]CN$/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));if(zh)u.voice=zh;duck=true;volume();const end=()=>{if(token===voiceToken){clearTimeout(voiceTimer);duck=false;volume();}};u.onend=end;u.onerror=()=>{end();if(token===voiceToken&&onError)onError();};voiceTimer=setTimeout(end,10000);speechSynthesis.speak(u);}catch{duck=false;volume();if(onError)onError();}}
  function change(k,value){settings[k]=value;try{localStorage.setItem('goldHunter_audio_v5',JSON.stringify(settings));}catch{}if(k==='voice'&&!value)stopVoice();if(k==='music'){unlocked=true;++playToken;play();}else volume();}
  function trackLabel(){return world<0?'Menu · Word 0':`HSK ${world+1} · Word ${track}`;}
  player.addEventListener('error',()=>status('Không đọc được file nhạc'));
- return {settings,setScene,change,speak,stopVoice,trackLabel};
+ function voiceReady(){return settings.voice&&typeof window.speechSynthesis!=='undefined';}
+ return {settings,setScene,change,speak,stopVoice,trackLabel,voiceReady};
 })();
