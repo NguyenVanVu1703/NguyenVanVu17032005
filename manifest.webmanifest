@@ -1,0 +1,25 @@
+{
+    "id": "./",
+    "name": "GOLD HUNTER - Mandarin Adventure",
+    "short_name": "Gold Hunter",
+    "description": "Game keo vang hoc tieng Trung",
+    "lang": "vi",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "landscape",
+    "background_color": "#101820",
+    "theme_color": "#101820",
+    "icons": [
+        {
+            "src": "./pwa-icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./pwa-icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
